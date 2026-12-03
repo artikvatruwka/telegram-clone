@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": [
+    "packages/*/src",
+    "packages/*/scripts",
+    "packages/*/*.config.ts",
+    "apps/messaging/src",
+    "apps/messaging/*.config.ts"
+  ]
+}

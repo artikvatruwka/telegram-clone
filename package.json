@@ -1,0 +1,37 @@
+{
+  "name": "chat",
+  "private": true,
+  "packageManager": "pnpm@10.29.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present build",
+    "dev": "pnpm -r --parallel --if-present dev",
+    "lint": "eslint . --max-warnings=0 --cache",
+    "lint:fix": "eslint . --fix --cache",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p apps/web",
+    "test": "pnpm -r --workspace-concurrency=1 --if-present test",
+    "env:init": "node scripts/prepare-env.mjs",
+    "stack:up": "node scripts/prepare-env.mjs && docker compose up --build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "pnpm --filter @chat/db generate",
+    "db:migrate": "pnpm --filter @chat/db migrate",
+    "db:seed": "pnpm --filter @chat/db seed",
+    "contracts:docs": "pnpm --filter @chat/contracts docs",
+    "gen:keys": "pnpm --filter @chat/contracts --silent gen:keys"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-unicorn": "60.0.0",
+    "next": "16.4.6",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

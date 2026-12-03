@@ -1,0 +1,62 @@
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    env:
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - run: npm install -g @railway/cli@4.29.0
+
+      - name: Check deploy token
+        run: |
+          if [ -z "$RAILWAY_TOKEN" ]; then
+            echo "RAILWAY_TOKEN is not set; skipping the deployment."
+            echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Migrate and seed
+        if: env.SKIP != '1'
+        run: railway up --service migrate --ci
+
+      - name: Wait for the migration job
+        if: env.SKIP != '1'
+        run: |
+          for _ in $(seq 1 60); do
+            status=$(railway deployment list --service migrate --json | jq -r '.[0].status')
+            echo "migrate: $status"
+            case "$status" in
+              SUCCESS) exit 0 ;;
+              FAILED|CRASHED) exit 1 ;;
+            esac
+            sleep 5
+          done
+          exit 1
+
+      - name: Deploy messaging
+        if: env.SKIP != '1'
+        run: railway up --service messaging --ci
+
+      - name: Deploy web
+        if: env.SKIP != '1'
+        run: railway up --service web --ci

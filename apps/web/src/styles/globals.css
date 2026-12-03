@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f1419;
+  --muted: #f1f3f5;
+  --muted-foreground: #56616b;
+  --border: #d5dbe0;
+  --primary: #1d6fb8;
+  --primary-foreground: #ffffff;
+  --ring: #1d6fb8;
+  --destructive: #b42318;
+  --chat-background: #e6ecf0;
+  --bubble-own: #d6f1c7;
+  --bubble-own-foreground: #0f1419;
+  --bubble-own-muted: #3f6a2f;
+  --bubble-danger: #8f1d14;
+  --bubble-other: #ffffff;
+  --bubble-other-foreground: #0f1419;
+  --bubble-other-muted: #56616b;
+  --notice: #fff1c2;
+  --notice-foreground: #4a3600;
+  --danger-notice: #fde4e1;
+  --danger-notice-foreground: #7a1a12;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #17212b;
+    --foreground: #f1f5f9;
+    --muted: #1f2c3a;
+    --muted-foreground: #9db0c1;
+    --border: #2b3a49;
+    --primary: #6ab3f3;
+    --primary-foreground: #0b1a28;
+    --ring: #6ab3f3;
+    --destructive: #ff8a80;
+    --chat-background: #0e1621;
+    --bubble-own: #2b5278;
+    --bubble-own-foreground: #f1f5f9;
+    --bubble-own-muted: #b8d3ee;
+    --bubble-danger: #ffd2cc;
+    --bubble-other: #182533;
+    --bubble-other-foreground: #f1f5f9;
+    --bubble-other-muted: #9db0c1;
+    --notice: #4a3d12;
+    --notice-foreground: #ffe9a6;
+    --danger-notice: #5a1f1a;
+    --danger-notice-foreground: #ffd2cc;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-chat: var(--chat-background);
+  --color-bubble-own: var(--bubble-own);
+  --color-bubble-own-foreground: var(--bubble-own-foreground);
+  --color-bubble-own-muted: var(--bubble-own-muted);
+  --color-bubble-danger: var(--bubble-danger);
+  --color-bubble-other: var(--bubble-other);
+  --color-bubble-other-foreground: var(--bubble-other-foreground);
+  --color-bubble-other-muted: var(--bubble-other-muted);
+  --color-notice: var(--notice);
+  --color-notice-foreground: var(--notice-foreground);
+  --color-danger-notice: var(--danger-notice);
+  --color-danger-notice-foreground: var(--danger-notice-foreground);
+}
+
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family:
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      "Helvetica Neue",
+      Arial,
+      sans-serif;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@chat/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./docs": "./src/docs.ts",
+    "./token": "./src/token.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "docs": "tsx scripts/gen-docs.ts",
+    "gen:keys": "tsx scripts/gen-keys.ts"
+  },
+  "dependencies": {
+    "@asteasolutions/zod-to-openapi": "9.1.0",
+    "jose": "6.2.19",
+    "zod": "4.6.7"
+  }
+}
