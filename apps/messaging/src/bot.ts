@@ -2,15 +2,10 @@ import type { Message } from "@chat/contracts";
 import type { Db } from "@chat/db";
 import { messagesRepo, roomsRepo } from "@chat/db";
 import { randomUUID } from "node:crypto";
-import { roomChannel, type MessagingServer } from "./types";
+import { roomChannel } from "./channels";
+import type { MessagingServer } from "./types";
 
-const REPLIES = [
-  "Got it. I am a demo bot, so that is all I can say.",
-  "Interesting! Tell me more.",
-  "I hear you.",
-  "Thanks for the message. I will pass it on to nobody in particular.",
-  "Noted.",
-];
+const REPLY = "Got it. I am a demo bot, so that is all I can say.";
 
 type BotOptions = {
   db: Db;
@@ -28,7 +23,7 @@ export function createBot({ db, io, botId, delayMs }: BotOptions) {
         roomId: trigger.roomId,
         senderId: botUserId,
         clientMsgId: randomUUID(),
-        text: REPLIES[Math.abs(Date.parse(trigger.createdAt)) % REPLIES.length] ?? "Noted.",
+        text: REPLY,
       });
       io.to(roomChannel(message.roomId)).emit("message:new", message);
     } catch (error) {
@@ -38,6 +33,7 @@ export function createBot({ db, io, botId, delayMs }: BotOptions) {
 
   return {
     async maybeReply(trigger: Message): Promise<void> {
+      // Skip when the bot is disabled, and never let the bot answer its own reply.
       if (botId === undefined || trigger.senderId === botId) return;
       try {
         if (!(await roomsRepo.isMember(db, trigger.roomId, botId))) return;

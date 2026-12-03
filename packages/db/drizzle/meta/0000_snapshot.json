@@ -1,5 +1,5 @@
 {
-  "id": "8baf9236-92c1-45c5-8c54-e679d106675d",
+  "id": "5b3343c9-4626-4a93-92bc-702ab874f096",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -27,12 +27,6 @@
           "primaryKey": false,
           "notNull": true
         },
-        "seq": {
-          "name": "seq",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
         "client_msg_id": {
           "name": "client_msg_id",
           "type": "uuid",
@@ -54,8 +48,8 @@
         }
       },
       "indexes": {
-        "messages_room_seq_idx": {
-          "name": "messages_room_seq_idx",
+        "messages_room_created_idx": {
+          "name": "messages_room_created_idx",
           "columns": [
             {
               "expression": "room_id",
@@ -64,7 +58,7 @@
               "nulls": "last"
             },
             {
-              "expression": "seq",
+              "expression": "created_at",
               "isExpression": false,
               "asc": false,
               "nulls": "last"
@@ -106,12 +100,12 @@
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "messages_room_seq_uq": {
-          "name": "messages_room_seq_uq",
+        "messages_room_created_uq": {
+          "name": "messages_room_created_uq",
           "nullsNotDistinct": false,
           "columns": [
             "room_id",
-            "seq"
+            "created_at"
           ]
         },
         "messages_sender_client_msg_uq": {
@@ -150,12 +144,11 @@
           "notNull": true,
           "default": false
         },
-        "last_read_seq": {
-          "name": "last_read_seq",
-          "type": "integer",
+        "last_read_at": {
+          "name": "last_read_at",
+          "type": "timestamp with time zone",
           "primaryKey": false,
-          "notNull": true,
-          "default": 0
+          "notNull": false
         },
         "joined_at": {
           "name": "joined_at",
@@ -254,12 +247,11 @@
           "primaryKey": false,
           "notNull": false
         },
-        "last_seq": {
-          "name": "last_seq",
-          "type": "integer",
+        "last_message_at": {
+          "name": "last_message_at",
+          "type": "timestamp with time zone",
           "primaryKey": false,
-          "notNull": true,
-          "default": 0
+          "notNull": false
         },
         "created_by": {
           "name": "created_by",

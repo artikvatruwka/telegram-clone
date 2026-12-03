@@ -5,7 +5,6 @@ import { AlertTriangleIcon, LoaderIcon, WifiOffIcon } from "../ui/icons";
 type StatusBannerProps = {
   tone: "offline" | "connecting" | "error";
   message: string;
-
   detail?: string;
   action?: { label: string; onClick: () => void };
 };

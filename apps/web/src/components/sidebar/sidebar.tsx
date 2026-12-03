@@ -1,7 +1,7 @@
-import { memo, type ComponentType, type MouseEvent, type ReactNode } from "react";
+import Link from "next/link";
+import { memo, type MouseEvent, type ReactNode } from "react";
 import { cn } from "../../lib/utils";
 import { Avatar } from "../ui/avatar";
-import { DefaultLink, type LinkProps } from "../ui/link";
 import { Skeleton } from "../ui/skeleton";
 
 export type SidebarRoom = {
@@ -11,7 +11,6 @@ export type SidebarRoom = {
   preview: string;
   time: string;
   unread: number;
-
   unreadLabel: string;
 };
 
@@ -22,7 +21,6 @@ type SidebarProps = {
   label: string;
   emptyText: string;
   onSelect?: (roomId: string) => void;
-  linkAs?: ComponentType<LinkProps>;
 };
 
 const ChatListItem = memo(
@@ -30,12 +28,10 @@ const ChatListItem = memo(
     room,
     active,
     onSelect,
-    Link,
   }: {
     room: SidebarRoom;
     active: boolean;
     onSelect?: ((roomId: string) => void) | undefined;
-    Link: ComponentType<LinkProps>;
   }) => {
     function handleClick(event: MouseEvent<HTMLAnchorElement>) {
       if (
@@ -64,7 +60,7 @@ const ChatListItem = memo(
           href={room.href}
           onClick={onSelect ? handleClick : undefined}
         >
-          <Avatar name={room.title} seed={room.id} />
+          <Avatar name={room.title} />
           <span className="min-w-0 flex-1">
             <span className="flex items-baseline justify-between gap-2">
               <span className="truncate font-medium">{room.title}</span>
@@ -103,6 +99,24 @@ const ChatListItem = memo(
 
 ChatListItem.displayName = "ChatListItem";
 
+function SidebarShell({
+  label,
+  busy,
+  children,
+}: {
+  label: string;
+  busy: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex h-full flex-col bg-background">
+      <nav aria-busy={busy} aria-label={label} className="min-h-0 flex-1 overflow-y-auto">
+        {children}
+      </nav>
+    </div>
+  );
+}
+
 export function Sidebar({
   rooms,
   activeId,
@@ -110,46 +124,45 @@ export function Sidebar({
   label,
   emptyText,
   onSelect,
-  linkAs = DefaultLink,
 }: SidebarProps) {
-  let body: ReactNode;
   if (loading) {
-    body = (
-      <ul aria-hidden="true">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <li key={i} className="flex items-center gap-3 px-3 py-2">
-            <Skeleton className="size-12 rounded-full" />
-            <div className="flex-1 space-y-2">
-              <Skeleton className="rounded-md h-4 w-2/3" />
-              <Skeleton className="rounded-md h-3 w-full" />
-            </div>
-          </li>
-        ))}
-      </ul>
+    return (
+      <SidebarShell busy label={label}>
+        <ul aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <li key={i} className="flex items-center gap-3 px-3 py-2">
+              <Skeleton className="size-12 rounded-full" />
+              <div className="flex-1 space-y-2">
+                <Skeleton className="rounded-md h-4 w-2/3" />
+                <Skeleton className="rounded-md h-3 w-full" />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </SidebarShell>
     );
-  } else if (rooms.length === 0) {
-    body = <p className="p-6 text-center text-sm text-muted-foreground">{emptyText}</p>;
-  } else {
-    body = (
+  }
+
+  if (rooms.length === 0) {
+    return (
+      <SidebarShell busy={false} label={label}>
+        <p className="p-6 text-center text-sm text-muted-foreground">{emptyText}</p>
+      </SidebarShell>
+    );
+  }
+
+  return (
+    <SidebarShell busy={false} label={label}>
       <ul>
         {rooms.map((room) => (
           <ChatListItem
             key={room.id}
             active={room.id === activeId}
-            Link={linkAs}
             room={room}
             onSelect={onSelect}
           />
         ))}
       </ul>
-    );
-  }
-
-  return (
-    <div className="flex h-full flex-col bg-background">
-      <nav aria-busy={loading} aria-label={label} className="min-h-0 flex-1 overflow-y-auto">
-        {body}
-      </nav>
-    </div>
+    </SidebarShell>
   );
 }

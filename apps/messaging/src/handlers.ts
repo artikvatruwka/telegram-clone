@@ -2,7 +2,8 @@ import { AppError, events, parseOrThrow, toApiError, toSendAck, type Ack } from 
 import type { Db } from "@chat/db";
 import { messagesRepo, roomsRepo } from "@chat/db";
 import type { Bot } from "./bot";
-import { roomChannel, type MessagingServer, type MessagingSocket } from "./types";
+import { roomChannel } from "./channels";
+import type { MessagingServer, MessagingSocket } from "./types";
 
 export type HandlerDeps = {
   db: Db;

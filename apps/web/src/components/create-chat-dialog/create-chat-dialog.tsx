@@ -6,7 +6,6 @@ import { hasText } from "../../lib/utils";
 
 const ERROR_TEXT: Record<string, string> = {
   required: "Pick at least one person.",
-  too_short: "Pick at least one person.",
   too_long: "This is too long.",
   invalid: "This is not valid.",
 };

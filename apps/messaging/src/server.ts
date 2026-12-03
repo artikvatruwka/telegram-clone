@@ -5,8 +5,9 @@ import { createServer } from "node:http";
 import { Server } from "socket.io";
 import { z } from "zod";
 import { createBot } from "./bot";
+import { roomChannel, userChannel } from "./channels";
 import { registerHandlers } from "./handlers";
-import { roomChannel, userChannel, type MessagingServer } from "./types";
+import type { MessagingServer } from "./types";
 
 export type MessagingDeps = {
   db: Db;

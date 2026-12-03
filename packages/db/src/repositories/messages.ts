@@ -108,10 +108,6 @@ export async function listAfter(
 
 export type SyncRequest = { roomId: string; lastMessageAt: Date };
 
-/**
- * Fetches the messages missed in many rooms in two queries, instead of two per room.
- * Rooms the user cannot see are left out, matching `listAfter`'s FORBIDDEN behaviour.
- */
 export async function listAfterMany(
   db: DbOrTx,
   userId: string,

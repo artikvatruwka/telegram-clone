@@ -3,11 +3,10 @@ CREATE TABLE "messages" (
 	"id" uuid PRIMARY KEY DEFAULT uuidv7() NOT NULL,
 	"room_id" uuid NOT NULL,
 	"sender_id" uuid NOT NULL,
-	"seq" integer NOT NULL,
 	"client_msg_id" uuid NOT NULL,
 	"text" text NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
-	CONSTRAINT "messages_room_seq_uq" UNIQUE("room_id","seq"),
+	CONSTRAINT "messages_room_created_uq" UNIQUE("room_id","created_at"),
 	CONSTRAINT "messages_sender_client_msg_uq" UNIQUE("sender_id","client_msg_id")
 );
 --> statement-breakpoint
@@ -15,7 +14,7 @@ CREATE TABLE "room_members" (
 	"room_id" uuid NOT NULL,
 	"user_id" uuid NOT NULL,
 	"is_favourite" boolean DEFAULT false NOT NULL,
-	"last_read_seq" integer DEFAULT 0 NOT NULL,
+	"last_read_at" timestamp with time zone,
 	"joined_at" timestamp with time zone DEFAULT now() NOT NULL,
 	CONSTRAINT "room_members_room_id_user_id_pk" PRIMARY KEY("room_id","user_id")
 );
@@ -25,7 +24,7 @@ CREATE TABLE "rooms" (
 	"kind" "room_kind" NOT NULL,
 	"title" text,
 	"direct_pair_key" text,
-	"last_seq" integer DEFAULT 0 NOT NULL,
+	"last_message_at" timestamp with time zone,
 	"created_by" uuid NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL
 );
@@ -45,6 +44,6 @@ ALTER TABLE "messages" ADD CONSTRAINT "messages_sender_id_users_id_fk" FOREIGN K
 ALTER TABLE "room_members" ADD CONSTRAINT "room_members_room_id_rooms_id_fk" FOREIGN KEY ("room_id") REFERENCES "public"."rooms"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "room_members" ADD CONSTRAINT "room_members_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "rooms" ADD CONSTRAINT "rooms_created_by_users_id_fk" FOREIGN KEY ("created_by") REFERENCES "public"."users"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
-CREATE INDEX "messages_room_seq_idx" ON "messages" USING btree ("room_id","seq" DESC NULLS LAST);--> statement-breakpoint
+CREATE INDEX "messages_room_created_idx" ON "messages" USING btree ("room_id","created_at" DESC NULLS LAST);--> statement-breakpoint
 CREATE INDEX "room_members_user_idx" ON "room_members" USING btree ("user_id");--> statement-breakpoint
 CREATE UNIQUE INDEX "rooms_direct_pair_key_uq" ON "rooms" USING btree ("direct_pair_key") WHERE "rooms"."kind" = 'direct';

@@ -14,7 +14,6 @@ import { useRoomList } from "../../hooks/use-room-list";
 import { errorText } from "../../lib/error-text";
 import { useRoomsStore } from "../../stores/rooms";
 import { useUiStore } from "../../stores/ui";
-import { NextLink } from "./next-link";
 
 function useSelectRoom() {
   const router = useRouter();
@@ -42,7 +41,6 @@ function RoomList({ favourites }: { favourites?: boolean }) {
           : "No chats yet. Start one with the plus button."
       }
       label="Chats"
-      linkAs={NextLink}
       loading={loading}
       rooms={favourites === true ? items.filter((item) => item.favourite) : items}
       onSelect={selectRoom}

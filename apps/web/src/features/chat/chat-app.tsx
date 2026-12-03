@@ -7,7 +7,6 @@ import { useBootstrap } from "../../hooks/use-bootstrap";
 import { useConnectionStore } from "../../stores/connection";
 import { useUiStore } from "../../stores/ui";
 import { ChatView } from "./chat-view";
-import { MockControls } from "./mock-controls";
 import { RoomSidebar } from "./room-sidebar";
 
 function subscribe() {
@@ -33,8 +32,8 @@ export function ChatApp() {
   const router = useRouter();
   const status = useConnectionStore((state) => state.transport);
   const pendingRoomId = useUiStore((state) => state.pendingRoomId);
-  useBootstrap();
   const setPendingRoomId = useUiStore((state) => state.setPendingRoomId);
+  useBootstrap();
   const mounted = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
 
   useEffect(() => {
@@ -49,17 +48,7 @@ export function ChatApp() {
   const content = mounted && roomId !== null ? <ChatView roomId={roomId} /> : <ChatLoading />;
 
   return (
-    <ChatShell
-      hasActive={roomId !== null}
-      sidebar={
-        <div className="flex h-full flex-col">
-          <div className="min-h-0 flex-1">
-            <RoomSidebar />
-          </div>
-          {process.env.NEXT_PUBLIC_TRANSPORT === "live" ? null : <MockControls />}
-        </div>
-      }
-    >
+    <ChatShell hasActive={roomId !== null} sidebar={<RoomSidebar />}>
       {roomId === null ? null : content}
     </ChatShell>
   );

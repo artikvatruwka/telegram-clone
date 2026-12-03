@@ -17,7 +17,6 @@ const config = [
     rules: {
       ...jsxA11y.flatConfigs.recommended.rules,
 
-      // --- React -------------------------------------------------------------
       "react/no-danger": "error",
       "react/no-danger-with-children": "error",
       "react/jsx-no-target-blank": "error",
@@ -42,18 +41,16 @@ const config = [
       "react/no-unstable-nested-components": ["error", { allowAsProps: true }],
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "error",
+      "react-hooks/incompatible-library": "off",
 
-      // --- Functions: declarations for named functions, arrows for callbacks -
       "func-style": ["error", "declaration", { allowArrowFunctions: false }],
       "prefer-arrow-callback": ["error", { allowNamedFunctions: false, allowUnboundThis: true }],
 
-      // --- Variables: const unless reassignment is required ------------------
       "prefer-const": ["error", { destructuring: "all", ignoreReadBeforeAssign: false }],
       "no-var": "error",
       "no-undef-init": "error",
       "one-var": ["error", "never"],
 
-      // --- Control flow: early return, no else after return, no nesting -----
       "no-else-return": ["error", { allowElseIf: false }],
       "no-lonely-if": "error",
       "no-useless-return": "error",
@@ -69,7 +66,6 @@ const config = [
       "no-labels": ["error", { allowLoop: false, allowSwitch: false }],
       "no-with": "error",
 
-      // --- Expressions: one obvious form ------------------------------------
       eqeqeq: ["error", "always", { null: "ignore" }],
       "no-nested-ternary": "error",
       "no-unneeded-ternary": ["error", { defaultAssignment: false }],
@@ -100,7 +96,6 @@ const config = [
       "symbol-description": "error",
       "object-shorthand": ["error", "always"],
 
-      // --- Safety -----------------------------------------------------------
       "no-eval": "error",
       "no-implied-eval": "error",
       "no-new-func": "error",
@@ -120,30 +115,28 @@ const config = [
         },
       ],
 
-      // --- Imports ----------------------------------------------------------
       "import/first": "error",
       "import/no-duplicates": "error",
       "import/no-self-import": "error",
       "import/no-mutable-exports": "error",
       "import/newline-after-import": "error",
 
-      // --- Unicorn: project-specific concessions ----------------------------
-      "unicorn/no-null": "off", // null is part of the API and database contract
-      "unicorn/prevent-abbreviations": "off", // domain names are already terse
-      "unicorn/no-array-callback-reference": "off", // named handlers are clearer
-      "unicorn/no-array-reduce": "off", // reduce is allowed when it reads well
-      "unicorn/no-await-expression-member": "off", // `(await x).y` reads fine
-      "unicorn/consistent-function-scoping": "off", // local helpers may stay local
-      "unicorn/import-style": "off", // named imports are explicit
-      "unicorn/prefer-string-raw": "off", // escaping is clearer than String.raw here
+      "unicorn/no-null": "off",
+      "unicorn/prevent-abbreviations": "off",
+      "unicorn/no-array-callback-reference": "off",
+      "unicorn/no-array-reduce": "off",
+      "unicorn/no-await-expression-member": "off",
+      "unicorn/consistent-function-scoping": "off",
+      "unicorn/import-style": "off",
+      "unicorn/prefer-string-raw": "off",
       "unicorn/catch-error-name": ["error", { ignore: ["reason"] }],
       "unicorn/prefer-switch": [
         "error",
         { minimumCases: 2, emptyDefaultCase: "no-default-comment" },
       ],
       "unicorn/prefer-ternary": ["error", "always"],
-      "no-void": "off", // `void promise` is the project's explicit fire-and-forget marker
-      "require-atomic-updates": "off", // false positives on plain state assignment
+      "no-void": "off",
+      "require-atomic-updates": "off",
     },
   },
   {
@@ -155,7 +148,6 @@ const config = [
       },
     },
     rules: {
-      // --- Promise / async --------------------------------------------------
       "@typescript-eslint/no-floating-promises": "error",
       "@typescript-eslint/no-misused-promises": "error",
       "@typescript-eslint/await-thenable": "error",
@@ -166,7 +158,6 @@ const config = [
       ],
       "@typescript-eslint/no-meaningless-void-operator": "error",
 
-      // --- Types -------------------------------------------------------------
       "@typescript-eslint/consistent-type-imports": [
         "error",
         { prefer: "type-imports", fixStyle: "inline-type-imports" },
@@ -197,7 +188,6 @@ const config = [
       "@typescript-eslint/method-signature-style": ["error", "property"],
       "@typescript-eslint/unified-signatures": "error",
 
-      // --- Expressions ------------------------------------------------------
       "@typescript-eslint/prefer-nullish-coalescing": "error",
       "@typescript-eslint/prefer-optional-chain": "error",
       "@typescript-eslint/prefer-includes": "error",

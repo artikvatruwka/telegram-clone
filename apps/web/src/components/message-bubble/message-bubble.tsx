@@ -11,7 +11,6 @@ export type BubbleProps = {
   time: string;
   own: boolean;
   status?: BubbleStatus;
-
   senderName?: string;
   senderId?: string;
   avatarName?: string;
@@ -36,7 +35,7 @@ export function MessageBubble({
   const Icon = status ? statusIcon[status] : null;
   let side: ReactNode = null;
   if (hasText(senderId) && hasText(avatarName)) {
-    side = <Avatar className="size-8 text-sm" name={avatarName} seed={senderId} />;
+    side = <Avatar className="size-8 text-sm" name={avatarName} />;
   } else if (indent) {
     side = <span aria-hidden="true" className="size-8 shrink-0" />;
   }

@@ -1,10 +1,20 @@
 "use client";
 
+import type { Room } from "@chat/contracts";
 import { useMemo } from "react";
 import type { SidebarRoom } from "../components/sidebar/sidebar";
 import { formatTime, roomTitle } from "../lib/view";
 import { unreadCount, useRoomsStore } from "../stores/rooms";
 import { useNow } from "./use-now";
+
+function previewOf(room: Room, meId: string | undefined): string {
+  const last = room.lastMessage;
+  if (!last) return "No messages yet";
+  if (last.senderId === meId) return `You: ${last.text}`;
+  const sender = room.members.find((member) => member.id === last.senderId);
+  if (room.kind === "group" && sender) return `${sender.displayName}: ${last.text}`;
+  return last.text;
+}
 
 export function useRoomList(): Array<SidebarRoom & { favourite: boolean }> {
   const rooms = useRoomsStore((state) => state.rooms);
@@ -17,26 +27,14 @@ export function useRoomList(): Array<SidebarRoom & { favourite: boolean }> {
       order.flatMap((id) => {
         const room = rooms[id];
         if (!room) return [];
-        const last = room.lastMessage;
         const unread = unreadCount(room);
-        let preview = "No messages yet";
-        if (last) {
-          const sender = room.members.find((member) => member.id === last.senderId);
-          if (last.senderId === me?.id) {
-            preview = `You: ${last.text}`;
-          } else if (room.kind === "group" && sender) {
-            preview = `${sender.displayName}: ${last.text}`;
-          } else {
-            preview = last.text;
-          }
-        }
         return {
           favourite: room.isFavourite,
           id,
           href: `/chat/${id}`,
           title: roomTitle(room, me?.id, "Chat"),
-          preview,
-          time: last ? formatTime(last.createdAt, now) : "",
+          preview: previewOf(room, me?.id),
+          time: room.lastMessage ? formatTime(room.lastMessage.createdAt, now) : "",
           unread,
           unreadLabel: unread > 0 ? `${unread} unread message${unread === 1 ? "" : "s"}` : "",
         };

@@ -33,19 +33,4 @@ describe("Sidebar", () => {
     fireEvent.click(screen.getAllByRole("link")[0] as HTMLElement);
     expect(onSelect).toHaveBeenCalledWith("r1");
   });
-
-  it("uses the router link it is given", () => {
-    const calls: string[] = [];
-    render(
-      <Sidebar
-        {...props}
-        linkAs={({ href, children }) => {
-          calls.push(href);
-          return <span data-testid="custom">{children}</span>;
-        }}
-      />,
-    );
-    expect(calls).toEqual(["/chat/r1", "/chat/r2", "/chat/r3"]);
-    expect(screen.getAllByTestId("custom")).toHaveLength(3);
-  });
 });

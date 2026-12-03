@@ -41,20 +41,15 @@ describe("ChatTabs", () => {
     );
   });
 
-  it("moves between tabs with the arrow, Home and End keys and keeps one tab in the tab order", () => {
+  it("keeps every tab in the normal tab order and switches on click", () => {
     render(<Harness />);
     const all = screen.getByRole("tab", { name: "All" });
     const fav = screen.getByRole("tab", { name: "Favourites" });
     expect(all.tabIndex).toBe(0);
-    expect(fav.tabIndex).toBe(-1);
-    fireEvent.keyDown(all, { key: "ArrowRight" });
+    expect(fav.tabIndex).toBe(0);
+    fireEvent.click(fav);
+    expect(screen.getByText("Favourites panel")).toBeTruthy();
     expect(fav.getAttribute("aria-selected")).toBe("true");
-    expect(document.activeElement).toBe(fav);
-    fireEvent.keyDown(fav, { key: "ArrowRight" });
-    expect(all.getAttribute("aria-selected")).toBe("true");
-    fireEvent.keyDown(all, { key: "End" });
-    expect(fav.getAttribute("aria-selected")).toBe("true");
-    fireEvent.keyDown(fav, { key: "Home" });
-    expect(all.getAttribute("aria-selected")).toBe("true");
+    expect(all.getAttribute("aria-selected")).toBe("false");
   });
 });

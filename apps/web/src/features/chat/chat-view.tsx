@@ -20,7 +20,6 @@ import { memberNames, roomTitle, toMessageItems } from "../../lib/view";
 import { selectConnection, useConnectionStore } from "../../stores/connection";
 import { useRoomsStore } from "../../stores/rooms";
 import { useUiStore } from "../../stores/ui";
-import { NextLink } from "./next-link";
 
 function typingText(names: string[]): string {
   return names.length === 1 ? `${names[0]} is typing…` : `${names.join(", ")} are typing…`;
@@ -70,7 +69,6 @@ export function ChatView({ roomId }: { roomId: string }) {
           ) : null
         }
         backHref="/"
-        linkAs={NextLink}
         subtitle={subtitle}
         title={title}
       />

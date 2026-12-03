@@ -28,8 +28,9 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    jwt({ token, user, account }) {
-      if (account !== null) token.username = user.username;
+    jwt({ token, user }) {
+      const current = user as { username?: string | undefined } | undefined;
+      if (current?.username !== undefined) token.username = current.username;
       return token;
     },
     session({ session, token }) {

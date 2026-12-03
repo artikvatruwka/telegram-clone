@@ -1,7 +1,7 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn, hasText } from "../../lib/utils";
 import { ArrowLeftIcon } from "../ui/icons";
-import { DefaultLink, type LinkProps } from "../ui/link";
 
 type ChatShellProps = {
   sidebar: ReactNode;
@@ -41,18 +41,10 @@ type ChatHeaderProps = {
   title: string;
   subtitle?: string | undefined;
   backHref: string;
-  linkAs?: React.ComponentType<LinkProps>;
   action?: React.ReactNode;
 };
 
-export function ChatHeader({
-  title,
-  subtitle,
-  backHref,
-  linkAs = DefaultLink,
-  action,
-}: ChatHeaderProps) {
-  const Link = linkAs;
+export function ChatHeader({ title, subtitle, backHref, action }: ChatHeaderProps) {
   return (
     <header className="flex items-center gap-1 border-b border-border bg-background px-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2">
       <Link

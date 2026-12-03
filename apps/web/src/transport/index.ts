@@ -18,9 +18,4 @@ export function setTransport(transport: Transport | undefined) {
   instance = transport;
 }
 
-export function getMockTransport(): MockTransport | undefined {
-  const transport = getTransport();
-  return transport instanceof MockTransport ? transport : undefined;
-}
-
 export type { ConnectionStatus, SyncRoom, Transport, TransportEvents } from "./types";
