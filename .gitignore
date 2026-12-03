@@ -1,0 +1,66 @@
+# --- dependencies ---
+node_modules/
+.pnpm-store/
+
+# --- build output ---
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# --- caches ---
+.eslintcache
+.cache/
+.vite/
+.swc/
+.turbo/
+
+# --- tests ---
+coverage/
+test-results/
+playwright-report/
+
+# --- secrets: never commit (keep only *.example) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+secrets/
+.railway/
+
+# --- logs ---
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# --- local data ---
+pgdata/
+*.sqlite
+*.sqlite3
+*.dump
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+
+# --- tooling-local ---
+.claude/settings.local.json
+.claude/artifacts/
+.vercel/
+.plans/
+
+# --- task materials (not part of the app) ---
+Full-Stack*
+startup*

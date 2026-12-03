@@ -1,0 +1,25 @@
+{
+  "name": "@chat/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./test": "./src/test/setup.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "generate": "drizzle-kit generate",
+    "migrate": "tsx --env-file-if-exists=../../.env scripts/migrate.ts",
+    "seed": "tsx --env-file-if-exists=../../.env scripts/seed.ts"
+  },
+  "dependencies": {
+    "@chat/contracts": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "drizzle-zod": "0.8.3",
+    "postgres": "4.2.0"
+  },
+  "devDependencies": {
+    "drizzle-kit": "0.31.11"
+  }
+}
